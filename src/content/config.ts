@@ -20,7 +20,7 @@ export const optionalLinks = [
   {
     id: 'github',
     label: 'GitHub',
-    url: 'https://github.com/afthab737',
+    url: 'https://github.com/afthab-ks',
   },
   {
     id: 'tryhackme',
