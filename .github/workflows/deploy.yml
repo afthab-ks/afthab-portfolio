@@ -51,10 +51,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Pages must be enabled once in Settings → Pages → Source: GitHub Actions.
+      # The default GITHUB_TOKEN cannot create the Pages site for you.
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
