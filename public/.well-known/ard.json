@@ -1,10 +1,10 @@
 {
   "entries": [
     {
-      "identifier": "urn:air:afthab737.github.io:portfolio",
+      "identifier": "urn:air:afthab-ks.github.io:portfolio",
       "displayName": "Afthab K S — Incident Case File",
       "type": "text/html",
-      "url": "https://afthab737.github.io/afthab-portfolio/",
+      "url": "https://afthab-ks.github.io/afthab-portfolio/",
       "description": "Entry-level cybersecurity portfolio covering web application security, VAPT training, security monitoring, and a five-stage Mini SOC lab.",
       "representativeQueries": [
         "entry-level cybersecurity portfolio",
