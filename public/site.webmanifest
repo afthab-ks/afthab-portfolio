@@ -1,0 +1,27 @@
+{
+  "name": "Afthab K S — Incident Case File",
+  "short_name": "AKS Case File",
+  "description": "Entry-level cybersecurity portfolio of Afthab K S — SOC analyst and junior penetration tester in training.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11100e",
+  "theme_color": "#11100e",
+  "icons": [
+    {
+      "src": "/afthab-portfolio/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/afthab-portfolio/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/afthab-portfolio/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://afthab737.github.io/afthab-portfolio/sitemap.xml

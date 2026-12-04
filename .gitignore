@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local environment (the GitHub Actions workflow writes its own .env)
+.env
+.env.local
+.env.*.local
+
+# Local share/review artifacts
+share/
+
+# Logs and editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

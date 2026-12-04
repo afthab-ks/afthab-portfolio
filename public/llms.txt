@@ -1,0 +1,23 @@
+# Afthab K S — Incident Case File
+
+> Entry-level cybersecurity portfolio of Afthab K S, a Computer Science graduate in
+> Palakkad, Kerala, India. Hands-on training in VAPT, web application security,
+> OWASP Top 10, security monitoring and log analysis.
+
+## Case file sections
+
+- [Profile](https://afthab737.github.io/afthab-portfolio/#profile): education, current training, target roles and working style.
+- [Attack Surface](https://afthab737.github.io/afthab-portfolio/#skills): web application security, networking, monitoring/SIEM, scripting and Linux.
+- [Projects](https://afthab737.github.io/afthab-portfolio/#projects): Mini SOC monitoring lab and the ParkEase parking platform.
+- [Training](https://afthab737.github.io/afthab-portfolio/#training): Offenso Hackers Academy traineeship, B.Sc. Computer Science, Cisco certification and volunteer activity.
+- [Write-ups](https://afthab737.github.io/afthab-portfolio/#writeups): field notes, currently pending.
+- [Contact](https://afthab737.github.io/afthab-portfolio/#contact): email, phone and LinkedIn.
+
+## Machine-readable
+
+- [Sitemap](https://afthab737.github.io/afthab-portfolio/sitemap.xml)
+- [Security policy](https://afthab737.github.io/afthab-portfolio/.well-known/security.txt)
+- [Agentic resource discovery](https://afthab737.github.io/afthab-portfolio/.well-known/ard.json)
+
+All claims describe training, coursework and lab work only. No production clients, bug
+bounties, CVEs or statistics are claimed.

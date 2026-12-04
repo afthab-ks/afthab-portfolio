@@ -1,0 +1,2 @@
+# Keep GitHub Pages from running Jekyll.
+# This preserves .well-known/ and files beginning with an underscore.

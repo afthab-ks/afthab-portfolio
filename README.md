@@ -1,0 +1,216 @@
+# Afthab K S — Incident Case File
+
+A static, single-page cybersecurity portfolio for **Afthab K S**, built as an incident
+case file rather than a conventional résumé site. It targets entry-level SOC analyst,
+security analyst and junior penetration tester roles.
+
+The site uses only supplied facts. It contains no invented employers, clients,
+certifications, metrics, testimonials, bug bounties or CVEs.
+
+## Stack
+
+- Vite 8 + React 19 + TypeScript
+- Tailwind CSS 3 with a small custom design-token layer
+- Self-hosted variable fonts (Newsreader for display, Instrument Sans for UI)
+- Markdown write-ups parsed at build time
+- No backend, database, contact form, analytics, trackers, external fonts or runtime CDN
+  requests
+- CSS/SVG animation only; no animation library in the production bundle
+
+## Quick start
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+On Windows, if PowerShell blocks `npm.ps1`, use `npm.cmd` instead:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local Vite dev server |
+| `npm run build` | Type-check and build `dist/` (also regenerates SEO files) |
+| `npm run preview` | Serve the production build locally on port 4173 |
+| `npm run lint` | Run ESLint |
+| `npm run check` | Run lint, then build |
+| `npm run assets` | Regenerate the OG image and favicon set |
+
+## Configuration
+
+Copy `.env.example` to `.env` and set:
+
+```dotenv
+VITE_SITE_URL=https://your-domain.example
+VITE_BASE_PATH=/
+```
+
+- `VITE_SITE_URL` is used for the canonical URL, Open Graph/Twitter URLs, JSON-LD,
+  `robots.txt`, `sitemap.xml`, `llms.txt` and `/.well-known/ard.json`. Replace the
+  reserved `your-domain.example` placeholder before publishing.
+- `VITE_BASE_PATH` is the public base path. Keep `/` for a root domain. For a GitHub
+  Pages project site use `/<repository-name>/`.
+- Changing either value requires a rebuild because the SEO files are generated in the
+  `prebuild` step.
+
+### CV
+
+The CV is hosted on Google Drive and configured in `src/content/config.ts`:
+
+```ts
+const CV_FILE_ID = '1UJBOPA1hN7wQhDqPXRuaygy9R_P8eslL'
+```
+
+The Hero, Profile and Contact buttons use the direct-download URL
+(`https://drive.google.com/uc?export=download&id=…`) and open in a new tab. The command
+palette exposes the same action as “Download CV”. If the file ID changes, update
+`CV_FILE_ID` only and rebuild.
+
+### Optional profile links
+
+The GitHub profile is linked from Hero, Contact and the JSON-LD `sameAs` data. TryHackMe,
+Hack The Box and PortSwigger Academy remain empty placeholders in
+`src/content/config.ts`. The UI filters out empty entries, so add a real URL to make a link
+appear and leave it empty to keep it hidden.
+
+## Content
+
+Start with [CONTENT_GUIDE.md](CONTENT_GUIDE.md) before editing copy.
+
+| File | Content |
+| --- | --- |
+| `src/content/config.ts` | Name, headline, contact details, optional links, résumé and site metadata |
+| `src/content/profile.ts` | Summary, current focus, target roles, facts, skills and languages |
+| `src/content/skills.ts` | Five attack-surface nodes, tools, evidence and related skills |
+| `src/content/projects.ts` | Mini SOC and ParkEase project records, plus sample alert data |
+| `src/content/training.ts` | Traineeship, education, certification and activity |
+| `src/content/writeups/*.md` | Markdown field notes |
+| `src/content/writeups/_template.md` | Copy this file to start a write-up; files beginning with `_` are ignored |
+
+Write-ups are discovered at build time. Add a `.md` file, rebuild, and it appears in
+Case 05. Use `draft: true` to keep a note out of the build. Detail pages use
+`#/writeups/<slug>` so the site stays compatible with static hosts.
+
+## Structure
+
+```text
+public/                 Static assets, headers, security.txt, generated SEO files
+scripts/
+  generate-assets.mjs   OG image, favicons and Apple touch icon
+  generate-seo.mjs      robots, sitemap, manifest, llms.txt, ARD manifest
+src/
+  assets/fonts/         Self-hosted WOFF2 files and licences
+  components/           Page sections and interactive case-file UI
+  content/              Typed content and Markdown discovery
+  hooks/                Routing and theme state
+  lib/                  Clipboard helper
+  pages/                Lazy-loaded write-up page
+  index.css             Tokens, layout, components and motion
+index.html              Metadata, JSON-LD, theme bootstrap, noscript fallback
+```
+
+## Security
+
+- Strict Content Security Policy with `script-src 'self'`, `style-src 'self'`,
+  `object-src 'none'`, `frame-ancestors 'none'` and no third-party origins.
+- Security headers are defined in `public/_headers` (Netlify) and `vercel.json`
+  (Vercel): CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
+  `Permissions-Policy` and COOP.
+- No inline executable scripts. Theme initialisation is the external
+  `public/theme-init.js`. The inline JSON-LD block is non-executable structured data and
+  produced no CSP violations in a browser test with the production header applied.
+- No analytics, advertising pixels, third-party scripts, external fonts or runtime CDN
+  requests.
+- Markdown is rendered with `marked` and sanitised with DOMPurify; `style`, `script`,
+  `iframe`, `form`, `object` and `embed` are forbidden.
+- `/.well-known/security.txt` is included.
+
+GitHub Pages cannot set custom response headers. Use Netlify, Vercel, Cloudflare Pages or
+another host that supports header rules if the CSP and HSTS are required.
+
+## Deployment
+
+### Netlify
+
+`netlify.toml` builds with `npm run build` and publishes `dist`. Netlify reads the copied
+`_headers` file from the publish root.
+
+### Vercel
+
+`vercel.json` sets the build command, output directory and response headers. Deploy the
+repository and set `VITE_SITE_URL` in the project environment variables before building.
+
+### GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`.
+
+1. Push the repository to GitHub.
+2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. Run the workflow (or push to `main`) and wait for the deployment to finish.
+
+The workflow derives the URL and base path from the repository name:
+
+- a repository named `<username>.github.io` deploys at the root (`/`);
+- any other repository deploys at `/<repository-name>/`.
+
+`public/.nojekyll` keeps GitHub Pages from processing the output with Jekyll, which
+preserves `/.well-known/` and other special files.
+
+Because hash routing is used, no SPA rewrite rule is needed. GitHub Pages cannot apply the
+CSP, HSTS or other response headers from `_headers`/`vercel.json`; use Netlify, Vercel or
+Cloudflare Pages if those headers are required.
+
+### Other static hosts
+
+Upload `dist/` and configure equivalent response headers at the host or CDN. Set
+`VITE_BASE_PATH` correctly for subpath hosting, then rebuild.
+
+## Verification
+
+Final local results (Lighthouse 13, Chrome headless, production preview):
+
+| Category | Mobile | Desktop |
+| --- | ---: | ---: |
+| Performance | 98 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+| Agentic Browsing | 98 | 98 |
+
+Performance varies with hardware and network. Re-run Lighthouse after adding content or
+changing the bundle:
+
+```bash
+npm run build
+npm run preview
+npx lighthouse http://localhost:4173/ --chrome-path="C:\Program Files\Google\Chrome\Application\chrome.exe"
+```
+
+The main JavaScript bundle is about **88 KB gzip**; the lazy write-up page is about
+**30 KB gzip**. Total shipped JavaScript is under 200 KB gzip.
+
+Additional checks completed:
+
+- `npm run lint` passes.
+- `npm run build` passes.
+- No console errors or failed requests in the production preview.
+- No horizontal overflow at 360 px.
+- Skip link, command palette, theme persistence, hash navigation, focus states and
+  reduced-motion behaviour verified in Chrome.
+- CSP test with the production header produced no `securitypolicyviolation` events.
+
+## Known limitations
+
+- `VITE_SITE_URL` still uses the reserved `https://your-domain.example` placeholder until
+  a real domain is set.
+- The CV is hosted on Google Drive, so its availability depends on the sharing permissions
+  of that file.
+- Optional TryHackMe, Hack The Box and PortSwigger links are empty and hidden.
+- There are no published write-ups yet; Case 05 shows an intentional pending state.
+- GitHub Pages does not support the custom security headers used here.
