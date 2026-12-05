@@ -19,7 +19,6 @@ export const projects: readonly Project[] = [
       'A five-stage security monitoring pipeline that collects Windows events, prioritises alerts, adds AI explanations and surfaces the queue in a Grafana dashboard.',
     stack: ['Wazuh', 'Python', 'Gemini AI', 'Grafana', 'NetAlertX', 'Docker'],
     bullets: [
-      '5-stage pipeline: Wazuh agent on Windows → Wazuh server on Ubuntu → Python alert prioritizer → Gemini AI analysis → Grafana dashboard.',
       'Wazuh monitors Windows security events and file changes; a Python script queues and ranks alerts by priority before sending them to Gemini for explanations and investigation steps.',
       'Grafana dashboard shows incident reports, device details and alert severity.',
       'NetAlertX in Docker detects devices on the local network.',

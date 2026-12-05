@@ -77,7 +77,7 @@ export function ProfileSection() {
       <aside aria-label="Profile facts" className="self-start border border-line bg-surface">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <p className="eyebrow">Dossier extract</p>
-          <span className="font-mono text-[0.6rem] tracking-[0.12em] text-faint">04 ENTRIES</span>
+          <span className="font-mono text-[0.75rem] tracking-[0.09em] text-faint">04 ENTRIES</span>
         </div>
 
         <dl>
@@ -85,7 +85,7 @@ export function ProfileSection() {
             <div key={fact.code} className="border-b border-line px-5 py-5 last:border-b-0">
               <dt className="flex items-center justify-between gap-3">
                 <span className="eyebrow">{fact.label}</span>
-                <span className="font-mono text-[0.56rem] tracking-[0.12em] text-faint">
+                <span className="font-mono text-[0.75rem] tracking-[0.09em] text-faint">
                   {fact.code}
                 </span>
               </dt>

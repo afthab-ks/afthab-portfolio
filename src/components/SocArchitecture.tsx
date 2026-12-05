@@ -153,7 +153,7 @@ export function SocArchitecture() {
         <figcaption id="soc-architecture-title" className="eyebrow">
           Fig. 03 / Mini SOC pipeline
         </figcaption>
-        <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-faint">
+        <span className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-faint">
           Five stages + local visibility
         </span>
       </div>
@@ -203,8 +203,8 @@ export function SocArchitecture() {
               y="34"
               fill="var(--faint)"
               fontFamily="ui-monospace, monospace"
-              fontSize="9"
-              letterSpacing="2"
+              fontSize="12"
+              letterSpacing="1"
             >
               INGEST → PRIORITISE → EXPLAIN → REVIEW
             </text>
@@ -214,8 +214,8 @@ export function SocArchitecture() {
               textAnchor="end"
               fill="var(--faint)"
               fontFamily="ui-monospace, monospace"
-              fontSize="9"
-              letterSpacing="2"
+              fontSize="12"
+              letterSpacing="1"
             >
               AKS-2026 / LAB
             </text>
@@ -267,8 +267,8 @@ export function SocArchitecture() {
                   y="118"
                   fill="var(--faint)"
                   fontFamily="ui-monospace, monospace"
-                  fontSize="8.5"
-                  letterSpacing="1.4"
+                  fontSize="12"
+                  letterSpacing="1"
                 >
                   {stage.number} / {stage.kind.toUpperCase()}
                 </text>
@@ -292,7 +292,7 @@ export function SocArchitecture() {
                   textAnchor="middle"
                   fill="var(--muted)"
                   fontFamily="'Instrument Sans Variable', sans-serif"
-                  fontSize="9.5"
+                  fontSize="11"
                 >
                   {stage.detail}
                 </text>
@@ -324,8 +324,8 @@ export function SocArchitecture() {
               y="319"
               fill="var(--faint)"
               fontFamily="ui-monospace, monospace"
-              fontSize="8.5"
-              letterSpacing="1.4"
+              fontSize="12"
+              letterSpacing="1"
             >
               SIDE SIGNAL / DOCKER
             </text>
@@ -350,7 +350,7 @@ export function SocArchitecture() {
               y="356"
               fill="var(--muted)"
               fontFamily="'Instrument Sans Variable', sans-serif"
-              fontSize="9"
+              fontSize="12"
             >
               Local network visibility
             </text>
@@ -364,8 +364,8 @@ export function SocArchitecture() {
               y="300"
               fill="var(--accent)"
               fontFamily="ui-monospace, monospace"
-              fontSize="9"
-              letterSpacing="1.1"
+              fontSize="12"
+              letterSpacing="0.8"
             >
               ANALYST VERDICT
             </text>
@@ -374,7 +374,7 @@ export function SocArchitecture() {
               y="318"
               fill="var(--muted)"
               fontFamily="'Instrument Sans Variable', sans-serif"
-              fontSize="11"
+              fontSize="12"
             >
               AI explains. The analyst decides.
             </text>
@@ -383,7 +383,7 @@ export function SocArchitecture() {
               y="334"
               fill="var(--faint)"
               fontFamily="'Instrument Sans Variable', sans-serif"
-              fontSize="9.5"
+              fontSize="11"
             >
               Gemini does not mark an alert malicious.
             </text>
@@ -394,8 +394,8 @@ export function SocArchitecture() {
             y="272"
             fill="var(--faint)"
             fontFamily="ui-monospace, monospace"
-            fontSize="8"
-            letterSpacing="1"
+            fontSize="12"
+            letterSpacing="0.8"
           >
             DEVICE CONTEXT
           </text>
@@ -403,10 +403,10 @@ export function SocArchitecture() {
       </div>
 
       <div className="border-t border-line px-4 py-2.5">
-        <p className="font-mono text-[0.55rem] uppercase tracking-[0.1em] text-faint md:hidden">
+        <p className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-faint md:hidden">
           Scroll diagram horizontally
         </p>
-        <p className="hidden font-mono text-[0.55rem] uppercase tracking-[0.1em] text-faint md:block">
+        <p className="hidden font-mono text-[0.75rem] uppercase tracking-[0.08em] text-faint md:block">
           Arrows show event flow; dashed branch adds local network visibility.
         </p>
       </div>
@@ -414,7 +414,7 @@ export function SocArchitecture() {
       <ol className="grid divide-y divide-line border-t border-line text-sm md:grid-cols-5 md:divide-x md:divide-y-0">
         {stages.map((stage) => (
           <li key={stage.number} className="p-4">
-            <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-accent">
+            <span className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-accent">
               {stage.number} / {stage.kind}
             </span>
             <span className="mt-1.5 block font-medium text-paper">{stage.title}</span>

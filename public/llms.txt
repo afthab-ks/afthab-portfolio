@@ -11,13 +11,12 @@
 - [Projects](https://afthab-ks.github.io/afthab-portfolio/#projects): Mini SOC monitoring lab and the ParkEase parking platform.
 - [Training](https://afthab-ks.github.io/afthab-portfolio/#training): Offenso Hackers Academy traineeship, B.Sc. Computer Science, Cisco certification and volunteer activity.
 - [Write-ups](https://afthab-ks.github.io/afthab-portfolio/#writeups): field notes, currently pending.
-- [Contact](https://afthab-ks.github.io/afthab-portfolio/#contact): email, phone and LinkedIn.
+- [Contact](https://afthab-ks.github.io/afthab-portfolio/#contact): email and LinkedIn.
 
 ## Machine-readable
 
 - [Sitemap](https://afthab-ks.github.io/afthab-portfolio/sitemap.xml)
 - [Security policy](https://afthab-ks.github.io/afthab-portfolio/.well-known/security.txt)
-- [Agentic resource discovery](https://afthab-ks.github.io/afthab-portfolio/.well-known/ard.json)
 
 All claims describe training, coursework and lab work only. No production clients, bug
 bounties, CVEs or statistics are claimed.

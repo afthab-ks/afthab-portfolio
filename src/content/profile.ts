@@ -1,5 +1,5 @@
 export const summary =
-  'Computer Science graduate (B.Sc., March 2026) with hands-on training in VAPT, web application security, OWASP Top 10, security monitoring and log analysis. Built a 5-stage mini SOC using Wazuh, Python, Gemini AI and Grafana. Seeking an entry-level cybersecurity role. Currently going deeper into web pentesting and studying the OWASP Top 10.'
+  'B.Sc. Computer Science graduate (March 2026) with training in vulnerability assessment, web application security, alert triage and log analysis. Built a five-stage Mini SOC lab with Wazuh, Python, Gemini AI and Grafana. Looking for a first role in security operations or penetration testing.'
 
 export const targetRoles = [
   'SOC Analyst',
@@ -8,7 +8,8 @@ export const targetRoles = [
   'VAPT Intern',
 ] as const
 
-export const currentFocus = 'Going deeper into web pentesting and studying the OWASP Top 10.'
+export const currentFocus =
+  'Studying the OWASP Top 10 and going deeper into web application pentesting.'
 
 export const facts = [
   {

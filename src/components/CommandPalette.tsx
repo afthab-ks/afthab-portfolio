@@ -166,7 +166,7 @@ export function CommandPalette({
               <CommandIcon width={14} height={14} className="text-accent" />
               <h2
                 id="command-title"
-                className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-paper"
+                className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-paper"
               >
                 Command index
               </h2>
@@ -220,7 +220,7 @@ export function CommandPalette({
                     }`}
                   >
                     <span
-                      className={`flex h-7 w-9 shrink-0 items-center justify-center border font-mono text-[0.54rem] tracking-[0.06em] ${
+                      className={`flex h-7 w-9 shrink-0 items-center justify-center border font-mono text-[0.75rem] tracking-[0.05em] ${
                         index === active
                           ? 'border-accent text-accent'
                           : 'border-line-strong text-faint'
@@ -230,12 +230,12 @@ export function CommandPalette({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm">{command.label}</span>
-                      <span className="mt-0.5 block truncate text-[0.65rem] text-faint">
+                      <span className="mt-0.5 block truncate text-[0.75rem] text-faint">
                         {command.hint}
                       </span>
                     </span>
                     {index === active ? (
-                      <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-accent">
+                      <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-accent">
                         Enter
                       </span>
                     ) : null}
@@ -246,7 +246,7 @@ export function CommandPalette({
           </ul>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[0.52rem] uppercase tracking-[0.08em] text-faint">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-faint">
               <span>
                 <kbd className="border border-line px-1 py-0.5">↑↓</kbd> Navigate
               </span>
@@ -257,7 +257,7 @@ export function CommandPalette({
                 <kbd className="border border-line px-1 py-0.5">Esc</kbd> Close
               </span>
             </div>
-            <span className="flex items-center gap-1.5 font-mono text-[0.52rem] uppercase tracking-[0.08em] text-faint">
+            <span className="flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-faint">
               {theme === 'dark' ? <MoonIcon width={12} height={12} /> : <SunIcon width={12} height={12} />}
               {theme}
             </span>

@@ -28,7 +28,7 @@ export function Hero() {
           <p className="eyebrow">Incident case file / {siteMeta.caseId}</p>
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 animate-soft-pulse rounded-full bg-accent" aria-hidden="true" />
-            <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-accent">
+            <p className="font-mono text-[0.75rem] uppercase tracking-[0.11em] text-accent">
               Open to entry-level roles
             </p>
           </div>
@@ -47,7 +47,7 @@ export function Hero() {
               <span className="redacted reveal-1">Afthab K S</span>
             </h1>
 
-            <p className="mt-8 max-w-3xl font-mono text-[0.72rem] uppercase leading-relaxed tracking-[0.12em] text-muted sm:text-[0.8rem]">
+            <p className="mt-8 max-w-3xl font-mono text-[0.75rem] uppercase leading-relaxed tracking-[0.09em] text-muted sm:text-[0.8rem]">
               <span className="sr-only">{identity.headline}</span>
               <span aria-hidden="true">
                 <span className="redacted reveal-2">Entry-Level Cybersecurity</span>
@@ -60,8 +60,8 @@ export function Hero() {
 
             <p className="introduce mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               Computer Science graduate with hands-on training in VAPT, web application
-              security, OWASP Top 10, security monitoring and log analysis. Seeking an
-              entry-level cybersecurity role.
+              security, security monitoring and log analysis. Seeking an entry-level
+              cybersecurity role.
             </p>
 
             <div className="introduce mt-8 flex flex-wrap items-center gap-3">
@@ -115,7 +115,7 @@ export function Hero() {
             <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
               <div>
                 <p className="eyebrow">File metadata</p>
-                <p className="mt-1 font-mono text-[0.68rem] tracking-[0.1em] text-paper">
+                <p className="mt-1 font-mono text-[0.75rem] tracking-[0.08em] text-paper">
                   {siteMeta.caseId} / 2026
                 </p>
               </div>
@@ -156,7 +156,7 @@ export function Hero() {
               <div>
                 <p className="eyebrow">Current focus</p>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                  Going deeper into web pentesting and the OWASP Top 10.
+                  Studying the OWASP Top 10 and going deeper into web pentesting.
                 </p>
               </div>
               <svg
@@ -193,8 +193,8 @@ export function Hero() {
                   className="index-link group w-full justify-between border-b border-transparent py-2 text-xs"
                 >
                   <span className="flex items-baseline gap-2">
-                    <span className="font-mono text-[0.58rem] text-faint">{item.number}</span>
-                    <span className="font-mono text-[0.6rem] uppercase tracking-[0.08em]">
+                    <span className="font-mono text-[0.75rem] text-faint">{item.number}</span>
+                    <span className="font-mono text-[0.75rem] uppercase tracking-[0.06em]">
                       {item.label}
                     </span>
                   </span>

@@ -11,8 +11,6 @@ export const identity = {
   headline: 'Entry-Level Cybersecurity | SOC Analyst | Jr. Penetration Tester',
   location: 'Palakkad, Kerala, India',
   email: 'afthabksofficial@gmail.com',
-  phone: '+91 95670 45213',
-  phoneHref: '+919567045213',
   linkedin: 'https://linkedin.com/in/afthab-ks',
 } as const
 

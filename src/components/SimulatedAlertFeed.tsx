@@ -16,7 +16,7 @@ export function SimulatedAlertFeed() {
       </div>
 
       <div className="sample-banner border-b border-line px-4 py-3">
-        <p className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-accent">
+        <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.09em] text-accent">
           Simulated sample data
         </p>
         <p className="mt-1 text-xs leading-relaxed text-muted">
@@ -31,7 +31,7 @@ export function SimulatedAlertFeed() {
           {sampleAlerts.map((alert) => (
             <li key={alert.id} className="feed-row border-b border-line py-3.5 last:border-b-0">
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 font-mono text-[0.62rem] tabular-nums text-faint">
+                <span className="mt-0.5 font-mono text-[0.75rem] tabular-nums text-faint">
                   P{alert.priority}
                 </span>
 
@@ -41,7 +41,7 @@ export function SimulatedAlertFeed() {
                       {alert.title}
                     </p>
                     <span
-                      className={`shrink-0 border px-1.5 py-0.5 font-mono text-[0.52rem] uppercase tracking-[0.08em] ${
+                      className={`shrink-0 border px-1.5 py-0.5 font-mono text-[0.75rem] uppercase tracking-[0.06em] ${
                         alert.severity === 'High'
                           ? 'severity-high'
                           : 'border-line-strong text-muted'
@@ -51,7 +51,7 @@ export function SimulatedAlertFeed() {
                     </span>
                   </div>
 
-                  <p className="mt-1 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-faint">
+                  <p className="mt-1 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-faint">
                     {alert.source}
                   </p>
 
@@ -59,12 +59,12 @@ export function SimulatedAlertFeed() {
                     <span className="h-1 flex-1 overflow-hidden bg-line" aria-hidden="true">
                       <span className="priority-fill" data-priority={alert.priority} />
                     </span>
-                    <span className="font-mono text-[0.5rem] uppercase tracking-[0.08em] text-faint">
+                    <span className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-faint">
                       rank
                     </span>
                   </div>
 
-                  <p className="mt-1.5 text-[0.68rem] leading-relaxed text-muted">
+                  <p className="mt-1.5 text-[0.75rem] leading-relaxed text-muted">
                     {alert.rationale}
                   </p>
                 </div>
@@ -75,13 +75,13 @@ export function SimulatedAlertFeed() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3">
-        <span className="font-mono text-[0.54rem] uppercase tracking-[0.1em] text-faint">
+        <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-faint">
           Gemini explains · analyst decides
         </span>
         <button
           type="button"
           onClick={() => setRun((value) => value + 1)}
-          className="inline-flex min-h-9 items-center gap-1.5 border border-line px-2.5 py-1.5 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-muted transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex min-h-9 items-center gap-1.5 border border-line px-2.5 py-1.5 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-muted transition-colors hover:border-accent hover:text-accent"
         >
           <RotateIcon width={12} height={12} />
           Replay sample

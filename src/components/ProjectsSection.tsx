@@ -42,7 +42,7 @@ export function ProjectsSection() {
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(19rem,0.85fr)]">
             <div>
               <div className="flex items-center gap-3 border-b border-line pb-3">
-                <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent">
+                <span className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-accent">
                   Method
                 </span>
                 <span className="h-px flex-1 bg-line" aria-hidden="true" />
@@ -114,7 +114,7 @@ export function ProjectsSection() {
             <div className="mt-4 grid grid-cols-2 gap-2">
               {['Admin', 'User', 'Parking Owner', 'Service Center'].map((role, index) => (
                 <div key={role} className="border border-line bg-surface p-3">
-                  <span className="font-mono text-[0.55rem] text-faint">
+                  <span className="font-mono text-[0.75rem] text-faint">
                     R{String(index + 1).padStart(2, '0')}
                   </span>
                   <p className="mt-1 text-sm font-medium text-paper">{role}</p>

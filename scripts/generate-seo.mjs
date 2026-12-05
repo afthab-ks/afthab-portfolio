@@ -1,21 +1,30 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 try {
   process.loadEnvFile?.('.env')
 } catch {
-  // .env is optional; the reserved placeholder is used until it is filled.
+  // .env is optional. Without a real site URL, URL-only files are omitted.
 }
 
-const siteUrl = (process.env.VITE_SITE_URL || 'https://your-domain.example').replace(/\/+$/, '')
-const base = (process.env.VITE_BASE_PATH || '/').replace(/\/*$/, '/')
+const configuredUrl = (process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '')
+const siteUrl =
+  /^https?:\/\//i.test(configuredUrl) && !/your-domain\.example/i.test(configuredUrl)
+    ? configuredUrl
+    : ''
+const base = (process.env.VITE_BASE_PATH || '/').replace(/\/+$/, '')
+const linkBase = siteUrl || base
 const today = new Date().toISOString().slice(0, 10)
 const publicDir = resolve(process.cwd(), 'public')
 
-const robots = `User-agent: *
+const robots = siteUrl
+  ? `User-agent: *
 Allow: /
 
 Sitemap: ${siteUrl}/sitemap.xml
+`
+  : `User-agent: *
+Allow: /
 `
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -37,42 +46,21 @@ const llms = `# Afthab K S — Incident Case File
 
 ## Case file sections
 
-- [Profile](${siteUrl}/#profile): education, current training, target roles and working style.
-- [Attack Surface](${siteUrl}/#skills): web application security, networking, monitoring/SIEM, scripting and Linux.
-- [Projects](${siteUrl}/#projects): Mini SOC monitoring lab and the ParkEase parking platform.
-- [Training](${siteUrl}/#training): Offenso Hackers Academy traineeship, B.Sc. Computer Science, Cisco certification and volunteer activity.
-- [Write-ups](${siteUrl}/#writeups): field notes, currently pending.
-- [Contact](${siteUrl}/#contact): email, phone and LinkedIn.
+- [Profile](${linkBase}/#profile): education, current training, target roles and working style.
+- [Attack Surface](${linkBase}/#skills): web application security, networking, monitoring/SIEM, scripting and Linux.
+- [Projects](${linkBase}/#projects): Mini SOC monitoring lab and the ParkEase parking platform.
+- [Training](${linkBase}/#training): Offenso Hackers Academy traineeship, B.Sc. Computer Science, Cisco certification and volunteer activity.
+- [Write-ups](${linkBase}/#writeups): field notes, currently pending.
+- [Contact](${linkBase}/#contact): email and LinkedIn.
 
 ## Machine-readable
 
-- [Sitemap](${siteUrl}/sitemap.xml)
-- [Security policy](${siteUrl}/.well-known/security.txt)
-- [Agentic resource discovery](${siteUrl}/.well-known/ard.json)
+- [Sitemap](${linkBase}/sitemap.xml)
+- [Security policy](${linkBase}/.well-known/security.txt)
 
 All claims describe training, coursework and lab work only. No production clients, bug
 bounties, CVEs or statistics are claimed.
 `
-
-const ard = {
-  entries: [
-    {
-      identifier: `urn:air:${new URL(siteUrl).hostname}:portfolio`,
-      displayName: 'Afthab K S — Incident Case File',
-      type: 'text/html',
-      url: `${siteUrl}/`,
-      description:
-        'Entry-level cybersecurity portfolio covering web application security, VAPT training, security monitoring, and a five-stage Mini SOC lab.',
-      representativeQueries: [
-        'entry-level cybersecurity portfolio',
-        'SOC analyst and junior penetration tester portfolio',
-        'Mini SOC Wazuh Python Gemini Grafana lab',
-      ],
-      capabilities: ['portfolio', 'case-study', 'resume'],
-      tags: ['cybersecurity', 'soc', 'penetration-testing', 'owasp-top-10'],
-    },
-  ],
-}
 
 const manifest = {
   name: 'Afthab K S — Incident Case File',
@@ -85,20 +73,27 @@ const manifest = {
   background_color: '#11100e',
   theme_color: '#11100e',
   icons: [
-    { src: `${base}icon-192.png`, sizes: '192x192', type: 'image/png' },
-    { src: `${base}icon-512.png`, sizes: '512x512', type: 'image/png' },
-    { src: `${base}favicon.svg`, sizes: 'any', type: 'image/svg+xml' },
+    { src: `${base}/icon-192.png`, sizes: '192x192', type: 'image/png' },
+    { src: `${base}/icon-512.png`, sizes: '512x512', type: 'image/png' },
+    { src: `${base}/favicon.svg`, sizes: 'any', type: 'image/svg+xml' },
   ],
 }
 
 mkdirSync(resolve(publicDir, '.well-known'), { recursive: true })
 
 writeFileSync(resolve(publicDir, 'robots.txt'), robots)
-writeFileSync(resolve(publicDir, 'sitemap.xml'), sitemap)
 writeFileSync(resolve(publicDir, 'site.webmanifest'), `${JSON.stringify(manifest, null, 2)}\n`)
 writeFileSync(resolve(publicDir, 'llms.txt'), llms)
-writeFileSync(resolve(publicDir, '.well-known', 'ard.json'), `${JSON.stringify(ard, null, 2)}\n`)
+
+if (siteUrl) {
+  writeFileSync(resolve(publicDir, 'sitemap.xml'), sitemap)
+} else {
+  // Remove a previously generated sitemap so no stale or placeholder domain ships.
+  rmSync(resolve(publicDir, 'sitemap.xml'), { force: true })
+}
 
 console.log(
-  `Generated robots.txt, sitemap.xml, site.webmanifest, llms.txt and ARD manifest for ${siteUrl}`,
+  siteUrl
+    ? `Generated robots.txt, sitemap.xml, site.webmanifest and llms.txt for ${siteUrl}`
+    : 'Generated robots.txt, site.webmanifest and llms.txt (no VITE_SITE_URL configured)',
 )

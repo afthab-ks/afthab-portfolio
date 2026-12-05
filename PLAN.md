@@ -41,7 +41,7 @@ The portfolio is framed as an **incident case file**, not a conventional résum�
 4. Case 03 / Projects — Mini SOC architecture + simulated alert feed; ParkEase
 5. Case 04 / Training — Offenso traineeship, education, certification, volunteer activity
 6. Case 05 / Write-ups — tasteful empty state; Markdown-powered cards and pages
-7. Case 06 / Contact — email, phone, LinkedIn, résumé; no form
+7. Case 06 / Contact — email, LinkedIn, résumé; no form
 8. Security posture footer — site hardening, `security.txt`, installable summary
 
 ## File structure
@@ -57,13 +57,12 @@ The portfolio is framed as an **incident case file**, not a conventional résum�
 ├─ public/
 │  ├─ _headers                 Netlify security headers + CSP
 │  ├─ .well-known/security.txt
-│  ├─ .well-known/ard.json     generated agentic resource manifest
 │  ├─ robots.txt, sitemap.xml, llms.txt, site.webmanifest
 │  ├─ favicon set, og-image.png
 │  └─ (CV is hosted on Google Drive; see src/content/config.ts)
 ├─ scripts/
 │  ├─ generate-assets.mjs      OG image + favicon set
-│  └─ generate-seo.mjs         robots, sitemap, manifest, llms.txt, ARD manifest
+│  └─ generate-seo.mjs         robots, sitemap, manifest, llms.txt
 ├─ src/
 │  ├─ assets/fonts/            self-hosted WOFF2 files + licences
 │  ├─ components/              page sections + interactive pieces

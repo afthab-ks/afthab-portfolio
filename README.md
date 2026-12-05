@@ -51,9 +51,12 @@ VITE_SITE_URL=https://your-domain.example
 VITE_BASE_PATH=/
 ```
 
-- `VITE_SITE_URL` is used for the canonical URL, Open Graph/Twitter URLs, JSON-LD,
-  `robots.txt`, `sitemap.xml`, `llms.txt` and `/.well-known/ard.json`. Replace the
-  reserved `your-domain.example` placeholder before publishing.
+- `VITE_SITE_URL` is the public origin, for example
+  `https://afthab-ks.github.io/afthab-portfolio`. It is used for the canonical URL,
+  Open Graph/Twitter URLs, JSON-LD, `robots.txt`, `sitemap.xml` and `llms.txt`. If it is
+  unset or still the reserved `your-domain.example` placeholder, the build omits the
+  canonical tag, `og:url`, `og:image`, `twitter:image` and the sitemap rather than
+  publishing a fake domain.
 - `VITE_BASE_PATH` is the public base path. Keep `/` for a root domain. For a GitHub
   Pages project site use `/<repository-name>/`.
 - Changing either value requires a rebuild because the SEO files are generated in the
@@ -103,7 +106,7 @@ Case 05. Use `draft: true` to keep a note out of the build. Detail pages use
 public/                 Static assets, headers, security.txt, generated SEO files
 scripts/
   generate-assets.mjs   OG image, favicons and Apple touch icon
-  generate-seo.mjs      robots, sitemap, manifest, llms.txt, ARD manifest
+  generate-seo.mjs      robots, sitemap, manifest, llms.txt
 src/
   assets/fonts/         Self-hosted WOFF2 files and licences
   components/           Page sections and interactive case-file UI
@@ -118,8 +121,12 @@ index.html              Metadata, JSON-LD, theme bootstrap, noscript fallback
 ## Security
 
 - Strict Content Security Policy with `script-src 'self'`, `style-src 'self'`,
-  `object-src 'none'`, `frame-ancestors 'none'` and no third-party origins.
-- Security headers are defined in `public/_headers` (Netlify) and `vercel.json`
+  `object-src 'none'` and no third-party origins. It ships as a `<meta http-equiv>` tag
+  in `index.html`, so it also applies on GitHub Pages, and as a response header in
+  `public/_headers` and `vercel.json` where the host supports headers.
+- The header versions add `frame-ancestors 'none'`, which browsers ignore inside a
+  `<meta>` tag.
+- Response headers are defined in `public/_headers` (Netlify) and `vercel.json`
   (Vercel): CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
   `Permissions-Policy` and COOP.
 - No inline executable scripts. Theme initialisation is the external
@@ -129,17 +136,20 @@ index.html              Metadata, JSON-LD, theme bootstrap, noscript fallback
   requests.
 - Markdown is rendered with `marked` and sanitised with DOMPurify; `style`, `script`,
   `iframe`, `form`, `object` and `embed` are forbidden.
-- `/.well-known/security.txt` is included.
+- `/.well-known/security.txt` is included. Its `Expires` value is kept under 12 months,
+  so renew it yearly by updating `public/.well-known/security.txt` and rebuilding.
 
-GitHub Pages cannot set custom response headers. Use Netlify, Vercel, Cloudflare Pages or
-another host that supports header rules if the CSP and HSTS are required.
+GitHub Pages cannot set custom response headers. The meta CSP still applies there;
+HSTS and the remaining header rules require Netlify, Vercel, Cloudflare Pages or another
+host that supports header rules.
 
 ## Deployment
 
 ### Netlify
 
 `netlify.toml` builds with `npm run build` and publishes `dist`. Netlify reads the copied
-`_headers` file from the publish root.
+`_headers` file from the publish root. Set `VITE_SITE_URL` and `VITE_BASE_PATH` in
+**Site configuration → Environment variables** before the first build.
 
 ### Vercel
 
@@ -200,17 +210,20 @@ Additional checks completed:
 - `npm run lint` passes.
 - `npm run build` passes.
 - No console errors or failed requests in the production preview.
-- No horizontal overflow at 360 px.
+- No horizontal overflow at 360 px, 390 px or 1440 px.
+- axe-core found zero violations in both the dark and light themes at all three widths.
 - Skip link, command palette, theme persistence, hash navigation, focus states and
   reduced-motion behaviour verified in Chrome.
-- CSP test with the production header produced no `securitypolicyviolation` events.
+- CSP test with the production meta tag produced zero `securitypolicyviolation` events at
+  360 px, 390 px and 1440 px.
 
 ## Known limitations
 
-- `VITE_SITE_URL` still uses the reserved `https://your-domain.example` placeholder until
-  a real domain is set.
+- When `VITE_SITE_URL` is unset, URL-only metadata (canonical, social image, sitemap) is
+  omitted. Set it before publishing so search engines and link previews get absolute URLs.
 - The CV is hosted on Google Drive, so its availability depends on the sharing permissions
   of that file.
 - Optional TryHackMe, Hack The Box and PortSwigger links are empty and hidden.
 - There are no published write-ups yet; Case 05 shows an intentional pending state.
-- GitHub Pages does not support the custom security headers used here.
+- GitHub Pages serves the meta CSP but not the response headers (HSTS, `X-Frame-Options`,
+  COOP) configured for Netlify and Vercel.

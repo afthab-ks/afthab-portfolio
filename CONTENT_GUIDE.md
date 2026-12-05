@@ -28,7 +28,7 @@ speculative one.
 
 ### Identity and contact — `src/content/config.ts`
 
-Contains name, headline, location, email, phone and LinkedIn. These are the only contact
+Contains name, headline, location, email and LinkedIn. These are the only contact
 methods; there is no form and no backend.
 
 `optionalLinks` contains the GitHub profile plus empty placeholders for TryHackMe, Hack

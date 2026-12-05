@@ -20,11 +20,11 @@ export const skillNodes: readonly SkillNode[] = [
     x: 400,
     y: 88,
     focus:
-      'Testing web applications for OWASP Top 10 vulnerabilities and authentication weaknesses.',
+      'Testing web applications for common vulnerability classes and authentication weaknesses.',
     tools: ['Burp Suite', 'PortSwigger Academy', 'TryHackMe'],
     evidence: [
       'Tested web applications for OWASP Top 10 vulnerabilities and authentication weaknesses using Burp Suite on PortSwigger Academy and TryHackMe.',
-      'Currently going deeper into web pentesting and studying the OWASP Top 10.',
+      'Currently practising web application testing with Burp Suite and PortSwigger labs.',
     ],
     related: ['Penetration Testing', 'Vulnerability Assessment', 'OWASP Top 10'],
   },

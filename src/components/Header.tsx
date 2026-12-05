@@ -20,11 +20,11 @@ export function Header({ onOpenPalette }: HeaderProps) {
     <header className="site-header sticky top-0 z-40 border-b border-line">
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <a href="#top" className="group flex items-baseline gap-2.5">
-          <span className="font-mono text-[0.72rem] font-semibold tracking-[0.18em] text-paper">
+          <span className="font-mono text-[0.75rem] font-semibold tracking-[0.14em] text-paper">
             AKS
           </span>
           <span className="sr-only">— {identity.name}, back to top</span>
-          <span className="hidden font-mono text-[0.58rem] uppercase tracking-[0.16em] text-faint sm:inline">
+          <span className="hidden font-mono text-[0.75rem] uppercase tracking-[0.12em] text-faint sm:inline">
             Incident Case File
           </span>
           <span
@@ -39,7 +39,7 @@ export function Header({ onOpenPalette }: HeaderProps) {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="group inline-flex items-baseline gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted transition-colors hover:text-accent"
+                  className="group inline-flex items-baseline gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-muted transition-colors hover:text-accent"
                 >
                   <span className="text-faint transition-colors group-hover:text-accent">
                     {item.number}
@@ -61,11 +61,11 @@ export function Header({ onOpenPalette }: HeaderProps) {
           >
             <GridIcon width={15} height={15} className="sm:hidden" />
             <CommandIcon width={15} height={15} className="hidden sm:block" />
-            <span className="font-mono text-[0.63rem] uppercase tracking-[0.12em]">
+            <span className="font-mono text-[0.75rem] uppercase tracking-[0.09em]">
               <span className="sm:hidden">Index</span>
               <span className="hidden sm:inline">Command</span>
             </span>
-            <kbd className="hidden border border-line px-1.5 py-0.5 font-mono text-[0.57rem] tracking-normal text-faint sm:inline">
+            <kbd className="hidden border border-line px-1.5 py-0.5 font-mono text-[0.75rem] tracking-normal text-faint sm:inline">
               Ctrl K
             </kbd>
           </button>

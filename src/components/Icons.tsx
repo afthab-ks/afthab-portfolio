@@ -119,14 +119,6 @@ export function MailIcon(props: IconProps) {
   )
 }
 
-export function PhoneIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M5.5 4h3l1.2 4-2 1.2a13.5 13.5 0 0 0 5.1 5.1l1.2-2 4 1.2v3A2.5 2.5 0 0 1 15.5 19C9.7 18.4 5.6 14.3 5 8.5A2.5 2.5 0 0 1 5.5 4Z" />
-    </Icon>
-  )
-}
-
 export function MapPinIcon(props: IconProps) {
   return (
     <Icon {...props}>

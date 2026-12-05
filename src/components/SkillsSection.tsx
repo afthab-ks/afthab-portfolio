@@ -10,7 +10,7 @@ function SkillDetail({ node }: { node: SkillNode }) {
     <div>
       <div className="flex items-center justify-between gap-3">
         <p className="eyebrow">Node selected</p>
-        <span className="flex items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-accent">
+        <span className="flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-accent">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           Mapped
         </span>
@@ -48,7 +48,7 @@ function SkillDetail({ node }: { node: SkillNode }) {
         {node.related.map((item, index) => (
           <span
             key={item}
-            className="font-mono text-[0.58rem] uppercase tracking-[0.08em] text-faint"
+            className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-faint"
           >
             {item}
             {index < node.related.length - 1 ? (
@@ -75,7 +75,7 @@ export function SkillsSection() {
           Five connected areas, built through labs, coursework and the Mini SOC project.
           Select a node to inspect the tooling and evidence behind it.
         </p>
-        <p className="hidden font-mono text-[0.58rem] uppercase tracking-[0.1em] text-faint md:block">
+        <p className="hidden font-mono text-[0.75rem] uppercase tracking-[0.08em] text-faint md:block">
           Fig. 02 / interactive index
         </p>
       </div>
@@ -84,7 +84,7 @@ export function SkillsSection() {
         <div className="relative border border-line bg-surface">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <span className="eyebrow">Attack surface map</span>
-            <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-faint">
+            <span className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-faint">
               {skillLegend.desktop}
             </span>
           </div>
@@ -165,8 +165,8 @@ export function SkillsSection() {
                 textAnchor="middle"
                 fill="var(--faint)"
                 fontFamily="ui-monospace, monospace"
-                fontSize="8.5"
-                letterSpacing="2"
+                fontSize="12"
+                letterSpacing="1"
               >
                 ATTACK
               </text>
@@ -176,8 +176,8 @@ export function SkillsSection() {
                 textAnchor="middle"
                 fill="var(--faint)"
                 fontFamily="ui-monospace, monospace"
-                fontSize="8.5"
-                letterSpacing="2"
+                fontSize="12"
+                letterSpacing="1"
               >
                 SURFACE
               </text>
@@ -187,8 +187,8 @@ export function SkillsSection() {
                 textAnchor="middle"
                 fill="var(--accent)"
                 fontFamily="ui-monospace, monospace"
-                fontSize="7.5"
-                letterSpacing="1.5"
+                fontSize="12"
+                letterSpacing="0.8"
               >
                 05 NODES
               </text>
@@ -261,10 +261,10 @@ export function SkillsSection() {
           </div>
 
           <div className="hidden items-center justify-between border-t border-line px-4 py-3 md:flex">
-            <span className="font-mono text-[0.55rem] uppercase tracking-[0.12em] text-faint">
+            <span className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-faint">
               Hover / focus / tab
             </span>
-            <span className="font-mono text-[0.55rem] uppercase tracking-[0.12em] text-faint">
+            <span className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-faint">
               LAB-ONLY EVIDENCE
             </span>
           </div>
@@ -284,7 +284,7 @@ export function SkillsSection() {
       <div className="mt-8 border border-line">
         <div className="flex items-center justify-between border-b border-line px-5 py-3">
           <p className="eyebrow">Plain-text attack surface index</p>
-          <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-faint">
+          <span className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-faint">
             Screen reader / mobile
           </span>
         </div>
@@ -292,7 +292,7 @@ export function SkillsSection() {
           {skillNodes.map((node, index) => (
             <div key={node.id} className="grid gap-3 p-5 sm:grid-cols-[10rem_minmax(0,1fr)]">
               <dt>
-                <span className="font-mono text-[0.58rem] text-faint">
+                <span className="font-mono text-[0.75rem] text-faint">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="mt-1 block font-display text-xl font-medium text-paper">

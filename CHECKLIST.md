@@ -74,8 +74,7 @@ Open `http://localhost:4173/`.
 - [ ] Skill-map nodes work with mouse, Tab, Enter and Space; focus ring is visible.
 - [ ] Write-up route `#/writeups/<slug>` works; unknown slugs show the not-found note.
 - [ ] `/.well-known/security.txt` is reachable.
-- [ ] `robots.txt`, `sitemap.xml`, `site.webmanifest`, `llms.txt` and
-      `/.well-known/ard.json` are reachable.
+- [ ] `robots.txt`, `sitemap.xml`, `site.webmanifest` and `llms.txt` are reachable.
 
 ## 5. Lighthouse
 
@@ -140,7 +139,7 @@ site automatically, but cannot add these headers.
 - [ ] `sitemap.xml` lists the canonical home URL.
 - [ ] `robots.txt` points to the sitemap.
 - [ ] Favicon, Apple touch icon and web manifest load.
-- [ ] `llms.txt` and `/.well-known/ard.json` use the real domain.
+- [ ] `llms.txt` uses the real domain.
 
 ## 8. Post-deploy smoke test
 
@@ -149,7 +148,7 @@ site automatically, but cannot add these headers.
 - [ ] Header navigation and command palette work on the deployed URL.
 - [ ] Theme toggle and localStorage persistence work.
 - [ ] Résumé download works if the PDF was added.
-- [ ] LinkedIn, email and phone links work.
+- [ ] LinkedIn and email links work.
 - [ ] Mobile layout works at 360 px.
 - [ ] Lighthouse passes on the deployed URL.
 - [ ] Security headers are present.

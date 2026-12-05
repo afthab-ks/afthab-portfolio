@@ -13,9 +13,8 @@ export function WriteupsSection() {
                 First write-ups coming soon.
               </h3>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-                Field notes from web application testing, OWASP Top 10 labs and hands-on
-                exercises will be published here as they are documented. No sample or
-                fictional write-ups are used to fill the space.
+                Field notes from web application testing, lab exercises and security
+                monitoring will be published here as they are documented.
               </p>
               <a href="#training" className="arrow-link mt-6">
                 Review current training
@@ -26,7 +25,7 @@ export function WriteupsSection() {
             <div className="relative" aria-hidden="true">
               <div className="border border-line bg-ink p-4">
                 <div className="flex items-center justify-between border-b border-line pb-3">
-                  <span className="font-mono text-[0.55rem] uppercase tracking-[0.1em] text-faint">
+                  <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-faint">
                     Note / pending
                   </span>
                   <FileTextIcon width={16} height={16} className="text-faint" />
@@ -40,10 +39,10 @@ export function WriteupsSection() {
                   <span className="block h-2 w-3/4 bg-line" />
                 </div>
                 <div className="mt-6 flex items-center justify-between border-t border-line pt-3">
-                  <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-faint">
+                  <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-faint">
                     AKS-2026
                   </span>
-                  <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-accent">
+                  <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-accent">
                     Awaiting
                   </span>
                 </div>
@@ -60,7 +59,7 @@ export function WriteupsSection() {
                 className="group flex h-full flex-col border border-line bg-surface p-5 transition-colors hover:border-accent sm:p-6"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[0.58rem] uppercase tracking-[0.1em] text-faint">
+                  <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-faint">
                     Note {String(index + 1).padStart(2, '0')} / {formatWriteupDate(writeup.date)}
                   </span>
                   <ArrowRight
@@ -81,7 +80,7 @@ export function WriteupsSection() {
                       {tag}
                     </span>
                   ))}
-                  <span className="ml-auto font-mono text-[0.55rem] uppercase tracking-[0.1em] text-faint">
+                  <span className="ml-auto font-mono text-[0.75rem] uppercase tracking-[0.08em] text-faint">
                     {writeup.readingTime}
                   </span>
                 </div>

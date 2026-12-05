@@ -57,11 +57,11 @@ export default function WriteupPage({ slug }: WriteupPageProps) {
 
       <header className="mt-8 border-b border-line pb-8 md:pb-10">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-accent">
+          <span className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-accent">
             Field note
           </span>
           <span className="h-px w-8 bg-line-strong" aria-hidden="true" />
-          <span className="font-mono text-[0.58rem] uppercase tracking-[0.1em] text-faint">
+          <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-faint">
             {formatWriteupDate(writeup.date)} · {writeup.readingTime}
           </span>
         </div>

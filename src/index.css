@@ -138,16 +138,16 @@ svg {
 
   .eyebrow {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     line-height: 1.4;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
     color: var(--faint);
   }
 
   .label-mono {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
   }
 
@@ -173,10 +173,10 @@ svg {
     border: 1px solid transparent;
     padding: 0.65rem 1rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1;
-    letter-spacing: 0.11em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     transition:
       background-color 180ms ease,
@@ -227,9 +227,9 @@ svg {
     padding: 0.32rem 0.55rem;
     color: var(--accent);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.61rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.1em;
     line-height: 1;
     text-transform: uppercase;
     transform: rotate(-2deg);
@@ -246,8 +246,8 @@ svg {
     padding: 0.28rem 0.48rem;
     color: var(--muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
     line-height: 1.25;
   }
 
@@ -273,8 +273,8 @@ svg {
     gap: 0.5rem;
     color: var(--accent);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
   }
 
@@ -382,8 +382,8 @@ svg {
     background: var(--bg);
     color: var(--muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.66rem;
-    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
     transition:
       border-color 180ms ease,
       color 180ms ease;
@@ -398,7 +398,7 @@ svg {
     .case-number {
       height: 2.75rem;
       width: 2.75rem;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
     }
   }
 
@@ -481,8 +481,8 @@ svg {
   .skill-node .node-code {
     fill: var(--muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
+    font-size: 12px;
+    letter-spacing: 0.1em;
     transition: fill 180ms ease;
   }
 
@@ -498,8 +498,8 @@ svg {
   .skill-node .node-index {
     fill: var(--faint);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 9px;
-    letter-spacing: 0.08em;
+    font-size: 12px;
+    letter-spacing: 0.06em;
   }
 
   .skill-node:hover .node-halo,

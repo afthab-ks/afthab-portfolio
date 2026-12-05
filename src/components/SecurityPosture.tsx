@@ -2,24 +2,24 @@ import { ArrowUpRight, ShieldIcon } from './Icons'
 
 const postureItems = [
   {
-    label: 'Content Security Policy',
-    detail:
-      'Self-only script, style, font and image sources. No inline executable scripts. No third-party origins.',
-  },
-  {
     label: 'No trackers',
     detail:
-      'No analytics, advertising pixels, third-party scripts, external fonts or runtime CDN requests.',
+      'No analytics, advertising pixels or third-party measurement scripts.',
   },
   {
-    label: 'Static surface',
+    label: 'No third-party requests',
     detail:
-      'Built as static files. No backend, database, authentication layer or contact form to attack.',
+      'No external scripts, runtime CDN requests or third-party asset hosts. Everything loads from this origin.',
   },
   {
-    label: 'Transport',
+    label: 'Static files',
     detail:
-      'HTTPS and HSTS are expected from the production host. Security headers are configured for Netlify and Vercel.',
+      'Built as static files. No backend, database, authentication layer or contact form.',
+  },
+  {
+    label: 'Self-hosted fonts',
+    detail:
+      'Newsreader and Instrument Sans are served from this site, not from a font CDN.',
   },
 ] as const
 
@@ -40,8 +40,7 @@ export function SecurityPosture() {
               The site is part of the work.
             </h2>
             <p className="mt-3 text-xs leading-relaxed text-muted">
-              A short, verifiable note on how this portfolio is hardened. Not a
-              certification or an audit result.
+              A short, verifiable note on how this portfolio is built and served.
             </p>
           </div>
 
@@ -50,7 +49,7 @@ export function SecurityPosture() {
               {postureItems.map((item, index) => (
                 <li key={item.label} className="border-t border-line pt-3">
                   <div className="flex items-baseline gap-2">
-                    <span className="font-mono text-[0.55rem] text-faint">
+                    <span className="font-mono text-[0.75rem] text-faint">
                       SP-{String(index + 1).padStart(2, '0')}
                     </span>
                     <h3 className="text-sm font-medium text-paper">{item.label}</h3>
@@ -68,9 +67,6 @@ export function SecurityPosture() {
                 security.txt
                 <ArrowUpRight width={13} height={13} />
               </a>
-              <p className="font-mono text-[0.54rem] uppercase tracking-[0.08em] text-faint">
-                GitHub Pages cannot set custom response headers; use a host that can.
-              </p>
             </div>
           </div>
         </div>

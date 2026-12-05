@@ -1,5 +1,5 @@
 import { identity, resume, visibleOptionalLinks } from '../content/config'
-import { currentFocus, targetRoles } from '../content/profile'
+import { targetRoles } from '../content/profile'
 import {
   ArrowUpRight,
   CopyIcon,
@@ -7,7 +7,6 @@ import {
   LinkedInIcon,
   MailIcon,
   MapPinIcon,
-  PhoneIcon,
 } from './Icons'
 
 interface ContactSectionProps {
@@ -43,13 +42,6 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
         </div>
 
         <ul className="divide-y divide-line">
-          <li className="flex flex-wrap items-center justify-between gap-3 py-4">
-            <span className="flex items-center gap-2.5 text-sm text-muted">
-              <PhoneIcon width={15} height={15} className="text-accent" />
-              Phone
-            </span>
-            <span className="font-mono text-xs tracking-[0.04em] text-paper">{identity.phone}</span>
-          </li>
           <li className="flex flex-wrap items-center justify-between gap-3 py-4">
             <span className="flex items-center gap-2.5 text-sm text-muted">
               <MapPinIcon width={15} height={15} className="text-accent" />
@@ -120,7 +112,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
       <aside className="self-start border border-line bg-surface">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <p className="eyebrow">Engagement brief</p>
-          <span className="font-mono text-[0.56rem] uppercase tracking-[0.1em] text-accent">
+          <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-accent">
             Open
           </span>
         </div>
@@ -135,11 +127,6 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="border-b border-line px-5 py-5">
-          <p className="eyebrow">Current focus</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{currentFocus}</p>
         </div>
 
         <div className="px-5 py-5">

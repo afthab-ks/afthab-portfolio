@@ -27,7 +27,7 @@ export const training: readonly TrainingItem[] = [
   },
   {
     kind: 'Certification',
-    period: 'Certification',
+    period: '',
     title: 'Introduction to Cybersecurity',
     organisation: 'Cisco Networking Academy',
     bullets: [],
