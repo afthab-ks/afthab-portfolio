@@ -23,7 +23,7 @@ export const optionalLinks = [
   {
     id: 'tryhackme',
     label: 'TryHackMe',
-    url: 'https://tryhackme.com/p/afthab',
+    url: 'https://tryhackme.com/p/afthab.',
   },
   {
     id: 'hackthebox',
