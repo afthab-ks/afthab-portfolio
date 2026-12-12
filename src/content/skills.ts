@@ -68,13 +68,13 @@ export const skillNodes: readonly SkillNode[] = [
     x: 240,
     y: 416,
     focus:
-      'Python for alert-triage tooling, with SQL/MySQL and a foundation in C, C++, Java and JavaScript.',
-    tools: ['Python', 'SQL/MySQL', 'JavaScript'],
+      'Python for alert-triage tooling, with a foundation in C, C++, HTML and JavaScript.',
+    tools: ['Python', 'C', 'C++', 'HTML', 'JavaScript'],
     evidence: [
       'Built a Python alert prioritizer that queues and ranks Wazuh alerts before Gemini analysis.',
-      'Programming foundation: C, C++, Java, HTML, CSS and JavaScript.',
+      'Programming foundation: Python, C, C++, HTML and JavaScript.',
     ],
-    related: ['Python', 'SQL/MySQL', 'Automation'],
+    related: ['Python', 'C', 'C++', 'HTML', 'JavaScript'],
   },
   {
     id: 'linux',

@@ -31,7 +31,7 @@ speculative one.
 Contains name, headline, location, email and LinkedIn. These are the only contact
 methods; there is no form and no backend.
 
-`optionalLinks` contains the GitHub profile plus empty placeholders for TryHackMe, Hack
+`optionalLinks` contains the GitHub and TryHackMe profiles plus empty placeholders for Hack
 The Box and PortSwigger Academy. Empty URLs are filtered out automatically. Add a real URL
 only when the profile exists.
 

@@ -1,4 +1,4 @@
-import { resume } from '../content/config'
+import { resumeAction } from '../content/config'
 import {
   currentFocus,
   facts,
@@ -7,7 +7,7 @@ import {
   summary,
   targetRoles,
 } from '../content/profile'
-import { ArrowRight, DownloadIcon } from './Icons'
+import { ArrowRight, MailIcon } from './Icons'
 
 export function ProfileSection() {
   return (
@@ -58,20 +58,21 @@ export function ProfileSection() {
           </div>
         </div>
 
-        {resume.available ? (
-          <div className="mt-10">
-            <a
-              href={resume.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="arrow-link"
-            >
-              {resume.label}
-              <DownloadIcon width={14} height={14} />
+        <div className="mt-10">
+          <a
+            href={resumeAction.href}
+            {...(resumeAction.external
+              ? { target: '_blank', rel: 'noreferrer noopener' }
+              : {})}
+            className="arrow-link"
+          >
+            {resumeAction.label}
+            <MailIcon width={14} height={14} />
+            {resumeAction.external ? (
               <span className="sr-only">(opens Google Drive in a new tab)</span>
-            </a>
-          </div>
-        ) : null}
+            ) : null}
+          </a>
+        </div>
       </div>
 
       <aside aria-label="Profile facts" className="self-start border border-line bg-surface">

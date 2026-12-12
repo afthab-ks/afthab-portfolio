@@ -19,10 +19,11 @@ Use this before publishing or after changing content, dependencies or hosting.
       `https://your-domain.example`.
 - [ ] `VITE_BASE_PATH` matches the host (`/` for a root domain, `/<repo>/` for a GitHub
       Pages project site).
-- [ ] The Google Drive CV link in `src/content/config.ts` is still public and downloadable
-      while signed out.
-- [ ] Optional TryHackMe, Hack The Box and PortSwigger URLs filled only if the profiles are
-      real; otherwise left empty.
+- [ ] If `resume.mode` is `'link'`, the Google Drive CV is shared
+      **Anyone with the link: Viewer** while signed out. In the default `'request'` mode no
+      Drive sharing is needed.
+- [ ] Optional Hack The Box and PortSwigger URLs filled only if the profiles are real;
+      otherwise left empty.
 - [ ] No draft or placeholder write-up is published.
 - [ ] No `TODO`, `PLACEHOLDER` or `your-domain.example` remains in `dist/`.
 
@@ -147,7 +148,9 @@ site automatically, but cannot add these headers.
 - [ ] All six case sections are present.
 - [ ] Header navigation and command palette work on the deployed URL.
 - [ ] Theme toggle and localStorage persistence work.
-- [ ] Résumé download works if the PDF was added.
+- [ ] CV action matches `resume.mode`: **Request CV** opens a prefilled email in
+      `'request'` mode; **View CV** opens the Drive `/view` page in a new tab in `'link'`
+      mode.
 - [ ] LinkedIn and email links work.
 - [ ] Mobile layout works at 360 px.
 - [ ] Lighthouse passes on the deployed URL.
@@ -157,8 +160,8 @@ site automatically, but cannot add these headers.
 ## 9. Intentional limitations to communicate
 
 - The domain placeholder must be replaced before launch.
-- The CV is hosted on Google Drive rather than in the repository.
-- Optional TryHackMe, Hack The Box and PortSwigger links are hidden until real URLs are
-  provided.
+- The default CV mode is `'request'`, so the CV is not downloadable from the site.
+  Switching `resume.mode` to `'link'` makes it depend on Google Drive sharing permissions.
+- Optional Hack The Box and PortSwigger links are hidden until real URLs are provided.
 - There are no write-ups yet; the pending state is deliberate.
 - GitHub Pages cannot enforce the configured security headers.

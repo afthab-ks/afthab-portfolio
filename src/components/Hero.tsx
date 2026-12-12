@@ -1,11 +1,11 @@
 import {
   identity,
-  resume,
+  resumeAction,
   siteMeta,
   visibleOptionalLinks,
 } from '../content/config'
 import { targetRoles } from '../content/profile'
-import { ArrowDown, ArrowRight, ArrowUpRight, DownloadIcon, MapPinIcon } from './Icons'
+import { ArrowDown, ArrowRight, ArrowUpRight, MailIcon, MapPinIcon } from './Icons'
 
 const indexItems = [
   { id: 'profile', number: '01', label: 'Profile' },
@@ -73,18 +73,19 @@ export function Hero() {
                 Contact
                 <ArrowRight width={15} height={15} />
               </a>
-              {resume.available ? (
-                <a
-                  href={resume.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="btn btn-ghost"
-                >
-                  {resume.label}
-                  <DownloadIcon width={15} height={15} />
+              <a
+                href={resumeAction.href}
+                {...(resumeAction.external
+                  ? { target: '_blank', rel: 'noreferrer noopener' }
+                  : {})}
+                className="btn btn-ghost"
+              >
+                {resumeAction.label}
+                <MailIcon width={15} height={15} />
+                {resumeAction.external ? (
                   <span className="sr-only">(opens Google Drive in a new tab)</span>
-                </a>
-              ) : null}
+                ) : null}
+              </a>
             </div>
 
             <div className="introduce mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">

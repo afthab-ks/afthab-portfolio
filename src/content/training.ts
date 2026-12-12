@@ -28,6 +28,13 @@ export const training: readonly TrainingItem[] = [
   {
     kind: 'Certification',
     period: '',
+    title: 'Offenso Certified Security Professional (OCSP)',
+    organisation: 'Offenso Hackers Academy',
+    bullets: [],
+  },
+  {
+    kind: 'Certification',
+    period: '',
     title: 'Introduction to Cybersecurity',
     organisation: 'Cisco Networking Academy',
     bullets: [],
@@ -35,8 +42,8 @@ export const training: readonly TrainingItem[] = [
   {
     kind: 'Activity',
     period: '2026',
-    title: 'Volunteer, Event Horizon: The Cyber Olympics 2026',
-    organisation: 'Cybersecurity CTF hosted by Offenso Calicut',
+    title: 'Event Horizon: The Cyber Olympics 2026',
+    organisation: 'Participant · cybersecurity CTF hosted by Offenso Calicut',
     bullets: [],
   },
 ] as const

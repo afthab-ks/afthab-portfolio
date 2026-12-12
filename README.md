@@ -64,21 +64,34 @@ VITE_BASE_PATH=/
 
 ### CV
 
-The CV is hosted on Google Drive and configured in `src/content/config.ts`:
+CV handling is controlled by `resume.mode` in `src/content/config.ts`. The default is
+`'request'`.
 
 ```ts
 const CV_FILE_ID = '1UJBOPA1hN7wQhDqPXRuaygy9R_P8eslL'
+
+export const resume = {
+  mode: 'request', // 'request' | 'link'
+  requestEmailSubject: 'CV request - Afthab K S',
+  driveViewHref: `https://drive.google.com/file/d/${CV_FILE_ID}/view?usp=sharing`,
+}
 ```
 
-The Hero, Profile and Contact buttons use the direct-download URL
-(`https://drive.google.com/uc?export=download&id=…`) and open in a new tab. The command
-palette exposes the same action as “Download CV”. If the file ID changes, update
-`CV_FILE_ID` only and rebuild.
+- `'request'`: the Hero, Profile, Contact and command palette actions show **Request CV** and
+  open a prefilled `mailto:` to `identity.email` with the subject above and the body
+  “Hello Afthab, could you please share your CV? Thank you.” No Google Drive sharing is
+  required in this mode.
+- `'link'`: the same actions show **View CV** and open `driveViewHref` (the Drive `/view`
+  page, not a download URL) in a new tab. The Drive file must be shared as
+  **Anyone with the link: Viewer** so signed-out visitors can view it.
+
+If the file ID changes, update `CV_FILE_ID` only and rebuild. Switching modes also requires
+a rebuild.
 
 ### Optional profile links
 
-The GitHub profile is linked from Hero, Contact and the JSON-LD `sameAs` data. TryHackMe,
-Hack The Box and PortSwigger Academy remain empty placeholders in
+The GitHub and TryHackMe profiles are linked from Hero, Contact and the JSON-LD `sameAs`
+data. Hack The Box and PortSwigger Academy remain empty placeholders in
 `src/content/config.ts`. The UI filters out empty entries, so add a real URL to make a link
 appear and leave it empty to keep it hidden.
 
@@ -221,9 +234,10 @@ Additional checks completed:
 
 - When `VITE_SITE_URL` is unset, URL-only metadata (canonical, social image, sitemap) is
   omitted. Set it before publishing so search engines and link previews get absolute URLs.
-- The CV is hosted on Google Drive, so its availability depends on the sharing permissions
-  of that file.
-- Optional TryHackMe, Hack The Box and PortSwigger links are empty and hidden.
+- In the default `'request'` CV mode, the CV is not downloadable from the site; visitors
+  request it by email. If `resume.mode` is switched to `'link'`, availability depends on the
+  Google Drive sharing permissions.
+- Optional Hack The Box and PortSwigger links are empty and hidden.
 - There are no published write-ups yet; Case 05 shows an intentional pending state.
 - GitHub Pages serves the meta CSP but not the response headers (HSTS, `X-Frame-Options`,
   COOP) configured for Netlify and Vercel.

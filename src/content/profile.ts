@@ -32,8 +32,8 @@ export const facts = [
   },
   {
     label: 'Certification',
-    value: 'Introduction to Cybersecurity',
-    detail: 'Cisco Networking Academy',
+    value: 'Offenso Certified Security Professional (OCSP)',
+    detail: 'Offenso Hackers Academy',
     code: 'CRT',
   },
 ] as const
@@ -78,4 +78,4 @@ export const allTools = [
   'PortSwigger Academy',
 ] as const
 
-export const programming = ['C', 'C++', 'Java', 'HTML', 'CSS', 'JavaScript'] as const
+export const programming = ['Python', 'C', 'C++', 'HTML', 'JavaScript'] as const

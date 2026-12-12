@@ -71,8 +71,12 @@ export function TrainingSection() {
         </div>
 
         <div className="border border-line p-5">
-          <p className="eyebrow">Certification</p>
+          <p className="eyebrow">Certifications</p>
           <p className="mt-2 text-sm font-medium leading-snug text-paper">
+            Offenso Certified Security Professional (OCSP)
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted">Offenso Hackers Academy</p>
+          <p className="mt-3 border-t border-line pt-3 text-sm font-medium leading-snug text-paper">
             Introduction to Cybersecurity
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted">Cisco Networking Academy</p>
@@ -84,7 +88,7 @@ export function TrainingSection() {
             Event Horizon: The Cyber Olympics 2026
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted">
-            Volunteer · cybersecurity CTF hosted by Offenso Calicut
+            Participant · cybersecurity CTF hosted by Offenso Calicut
           </p>
         </div>
       </aside>

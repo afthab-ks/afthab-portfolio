@@ -1,9 +1,8 @@
-import { identity, resume, visibleOptionalLinks } from '../content/config'
+import { identity, resumeAction, visibleOptionalLinks } from '../content/config'
 import { targetRoles } from '../content/profile'
 import {
   ArrowUpRight,
   CopyIcon,
-  DownloadIcon,
   LinkedInIcon,
   MailIcon,
   MapPinIcon,
@@ -94,18 +93,19 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
             <MailIcon width={15} height={15} />
             Email Afthab
           </a>
-          {resume.available ? (
-            <a
-              href={resume.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="btn btn-secondary"
-            >
-              <DownloadIcon width={15} height={15} />
-              {resume.label}
+          <a
+            href={resumeAction.href}
+            {...(resumeAction.external
+              ? { target: '_blank', rel: 'noreferrer noopener' }
+              : {})}
+            className="btn btn-secondary"
+          >
+            <MailIcon width={15} height={15} />
+            {resumeAction.label}
+            {resumeAction.external ? (
               <span className="sr-only">(opens Google Drive in a new tab)</span>
-            </a>
-          ) : null}
+            ) : null}
+          </a>
         </div>
       </div>
 

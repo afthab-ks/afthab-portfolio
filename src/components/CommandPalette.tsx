@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { identity, resume } from '../content/config'
+import { identity, resumeAction } from '../content/config'
 import type { Theme } from '../hooks/useTheme'
 import {
   CommandIcon,
@@ -75,24 +75,24 @@ export function CommandPalette({
       keywords: 'theme light dark appearance colour color',
       run: onToggleTheme,
     },
-    ...(resume.available
-      ? [
-          {
-            id: 'resume',
-            label: 'Download CV',
-            hint: 'Google Drive · opens in a new tab',
-            code: 'CV',
-            keywords: 'resume cv download pdf google drive',
-            run: () => {
-              const link = document.createElement('a')
-              link.href = resume.href
-              link.target = '_blank'
-              link.rel = 'noopener noreferrer'
-              link.click()
-            },
-          },
-        ]
-      : []),
+    {
+      id: 'resume',
+      label: resumeAction.label,
+      hint: resumeAction.external
+        ? 'Google Drive · opens in a new tab'
+        : `Email ${identity.email}`,
+      code: 'CV',
+      keywords: `resume cv request view email pdf google drive ${identity.email}`,
+      run: () => {
+        const link = document.createElement('a')
+        link.href = resumeAction.href
+        if (resumeAction.external) {
+          link.target = '_blank'
+          link.rel = 'noreferrer noopener'
+        }
+        link.click()
+      },
+    },
   ]
 
   const normalizedQuery = query.trim().toLowerCase()

@@ -23,7 +23,7 @@ export const optionalLinks = [
   {
     id: 'tryhackme',
     label: 'TryHackMe',
-    url: '', // PLACEHOLDER — add your real profile URL
+    url: 'https://tryhackme.com/p/afthab',
   },
   {
     id: 'hackthebox',
@@ -37,18 +37,38 @@ export const optionalLinks = [
   },
 ] as const
 
-// CV is hosted on Google Drive. The download URL is used for the buttons;
-// the original view URL is kept for reference:
-// https://drive.google.com/file/d/1UJBOPA1hN7wQhDqPXRuaygy9R_P8eslL/view?usp=sharing
+// CV handling switch:
+// - 'request' shows "Request CV" buttons that open a prefilled email to identity.email.
+// - 'link' shows "View CV" buttons that open the Google Drive /view page in a new tab.
+// The Drive file only needs "Anyone with the link: Viewer" sharing in 'link' mode.
 const CV_FILE_ID = '1UJBOPA1hN7wQhDqPXRuaygy9R_P8eslL'
 
-export const resume = {
-  label: 'Download CV',
-  href: `https://drive.google.com/uc?export=download&id=${CV_FILE_ID}`,
-  viewHref: `https://drive.google.com/file/d/${CV_FILE_ID}/view?usp=sharing`,
-  external: true,
-  available: true,
-} as const
+export type ResumeMode = 'request' | 'link'
+
+export const resume: {
+  mode: ResumeMode
+  requestEmailSubject: string
+  driveViewHref: string
+} = {
+  mode: 'request',
+  requestEmailSubject: 'CV request - Afthab K S',
+  driveViewHref: `https://drive.google.com/file/d/${CV_FILE_ID}/view?usp=sharing`,
+}
+
+const resumeRequestBody = 'Hello Afthab, could you please share your CV? Thank you.'
+
+export const resumeAction =
+  resume.mode === 'request'
+    ? {
+        label: 'Request CV',
+        href: `mailto:${identity.email}?subject=${encodeURIComponent(resume.requestEmailSubject)}&body=${encodeURIComponent(resumeRequestBody)}`,
+        external: false,
+      }
+    : {
+        label: 'View CV',
+        href: resume.driveViewHref,
+        external: true,
+      }
 
 export const visibleOptionalLinks = optionalLinks.filter((link) => link.url.trim().length > 0)
 
